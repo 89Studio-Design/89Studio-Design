@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>89Studio Design</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg: #0a0a0a;
+      --color-surface: #141414;
+      --color-border: #242424;
+      --color-accent: #e8ff00;
+      --color-text: #f0f0f0;
+      --color-muted: #666;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 2.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .logo span { color: var(--color-accent); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--color-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--color-text); }
+
+    .nav-cta {
+      background: var(--color-accent);
+      color: #000 !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 0.375rem;
+      font-weight: 600;
+      font-size: 0.85rem !important;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      max-width: 16ch;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--color-accent);
+    }
+
+    .hero-sub {
+      color: var(--color-muted);
+      font-size: 1.15rem;
+      max-width: 48ch;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.75rem 1.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .btn-primary { background: var(--color-accent); color: #000; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+    }
+
+    /* ── Grid ── */
+    .work {
+      padding: 5rem 2.5rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: #444;
+      transform: translateY(-3px);
+    }
+
+    .card-thumb {
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .card-body { padding: 1.25rem; }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      line-height: 1.5;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      background: rgba(232,255,0,0.08);
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.25rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer a { color: var(--color-muted); text-decoration: none; }
+    footer a:hover { color: var(--color-text); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">89<span>Studio</span></div>
+    <ul>
+      <li><a href="#">Work</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">Design &amp; Creative Studio</div>
+    <h1>Crafting <em>bold</em> digital experiences</h1>
+    <p class="hero-sub">
+      We design interfaces, brand identities, and digital products that stand
+      out — built on sharp thinking and pixel-perfect execution.
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary">View Our Work</a>
+      <a href="#" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </section>
+
+  <section class="work">
+    <p class="section-label">Selected Projects</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-thumb" style="background:#1a1a2e;">🎨</div>
+        <div class="card-body">
+          <div class="card-title">Brand Identity — Velox</div>
+          <p class="card-desc">Full brand system including logo, typography, and visual guidelines for a SaaS startup.</p>
+          <span class="card-tag">Branding</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb" style="background:#0f2027;">🖥️</div>
+        <div class="card-body">
+          <div class="card-title">Dashboard UI — Prism Analytics</div>
+          <p class="card-desc">Data-dense dashboard with custom chart components and a dark-mode design system.</p>
+          <span class="card-tag">UI Design</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb" style="background:#1a0a2e;">📱</div>
+        <div class="card-body">
+          <div class="card-title">Mobile App — Rova</div>
+          <p class="card-desc">End-to-end UX for a fintech mobile app across iOS and Android platforms.</p>
+          <span class="card-tag">Product Design</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb" style="background:#0a1e0a;">🌐</div>
+        <div class="card-body">
+          <div class="card-title">Marketing Site — Clearpath</div>
+          <p class="card-desc">High-conversion landing page with motion design and CMS integration.</p>
+          <span class="card-tag">Web</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb" style="background:#1e1a0a;">✏️</div>
+        <div class="card-body">
+          <div class="card-title">Design System — Helios</div>
+          <p class="card-desc">Scalable component library with Figma tokens and React implementation.</p>
+          <span class="card-tag">Design System</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb" style="background:#1e0a0a;">🎬</div>
+        <div class="card-body">
+          <div class="card-title">Motion Graphics — Orbit</div>
+          <p class="card-desc">Brand animations, product demo videos, and social content for a tech brand.</p>
+          <span class="card-tag">Motion</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 89Studio Design. All rights reserved.</span>
+    <div style="display:flex;gap:1.5rem;">
+      <a href="#">Twitter</a>
+      <a href="#">Dribbble</a>
+      <a href="#">Behance</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
+
+</body>
+</html>
